@@ -1,0 +1,45 @@
+@host = http://localhost:5150
+@token = pega_aqui_el_token_del_login
+
+### Registro (1 = Administrador, 2 = Recepcionista)
+POST {{host}}/api/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Admin",
+  "email": "admin@clinica.com",
+  "password": "Admin12345",
+  "rolId": 1
+}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@clinica.com",
+  "password": "Admin12345"
+}
+
+### Medicos
+GET {{host}}/api/medicos
+Authorization: Bearer {{token}}
+
+### Pacientes
+GET {{host}}/api/pacientes
+Authorization: Bearer {{token}}
+
+### Agendar cita
+POST {{host}}/api/citas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fechaHora": "2027-01-15T09:00:00",
+  "medicoId": 1,
+  "pacienteId": 1
+}
+
+### Cobro con descuento (ninguno, essalud, seguroprivado, adultomayor)
+GET {{host}}/api/citas/1/cobro?descuento=essalud
+Authorization: Bearer {{token}}
